@@ -83,6 +83,18 @@ RSpec.describe Guard::Internals::Scope do
                 expect(hash).to contain_exactly("baz")
               end
             end
+
+            context "when set in Guardfile with a symbol" do
+              before do
+                allow(session).to receive(:"guardfile_#{scope}_scope")
+                  .and_return([:baz])
+              end
+
+              it "returns the #{scope}" do
+                expect(subject.to_hash[:"#{scope}s"])
+                  .to contain_exactly(send("baz_#{scope}"))
+              end
+            end
           end
         end
       end
