@@ -90,7 +90,7 @@ module Guard
 
         # TODO: should already be instantiated
         Array(items).map do |obj|
-          if obj.respond_to?(:name)
+          if obj.respond_to?(:name) && !obj.is_a?(Symbol)
             obj
           else
             name = obj
