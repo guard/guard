@@ -159,7 +159,7 @@ module Guard
     #     watch %r{.*_spec.rb}
     #   end
     #
-    # @param [String] name the Guard plugin name
+    # @param [Symbol, String] name the Guard plugin name
     # @param [Hash] options the options accepted by the Guard plugin
     # @yield a block where you can declare several watch patterns and actions
     #

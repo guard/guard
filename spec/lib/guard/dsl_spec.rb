@@ -38,11 +38,11 @@ RSpec.describe Guard::Dsl do
   end
 
   describe "#guard" do
-    it "stores plugins as a hash" do
+    it "normalizes plugin names to symbols and preserves their options" do
       options1 = { opt1: :bar }
       options2 = { opt2: :baz }
       subject.group(:frontend) { subject.guard(:foo, options1) }
-      subject.guard(:foo, options2)
+      subject.guard("foo", options2)
       plugin_options1 = options1.merge(callbacks: [], watchers: [], group: :frontend)
       plugin_options2 = options2.merge(callbacks: [], watchers: [], group: :default)
 
