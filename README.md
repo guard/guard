@@ -137,6 +137,8 @@ Please read how to [interact with Guard](https://github.com/guard/guard/wiki/Int
 
 ## Guardfile DSL
 
+The `guard` method accepts a symbol or a string for the plugin name, so `guard :rspec` and `guard "rspec"` are equivalent.
+
 For details on extending your `Guardfile` look at [Guardfile examples](https://github.com/guard/guard/wiki/Guardfile-examples) or look at a list of commands [Guardfile-DSL / Configuring-Guard](https://github.com/guard/guard/wiki/Guardfile-DSL---Configuring-Guard)
 
 ## Issues
